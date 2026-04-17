@@ -1,0 +1,84 @@
+type Tier = 
+ variant {
+   PeakReserved;
+   Priority;
+   Standard;
+   Surge;
+ };
+type CrisisDecision = 
+ record {
+   action: CrisisAction;
+   id: text;
+   managerName: text;
+   reason: text;
+   reroute: text;
+   timestamp: int;
+ };
+type CrisisAction = 
+ variant {
+   confirm;
+   reject;
+ };
+type CompensationType = 
+ variant {
+   CreditBonus;
+   FreeUpgrade;
+   FullRefund;
+ };
+type CompensationStatus = 
+ variant {
+   Failed;
+   Pending;
+   Processed;
+ };
+type CompensationEvent = 
+ record {
+   amount: nat;
+   compensationType: CompensationType;
+   delayHours: nat;
+   id: text;
+   merchantName: text;
+   orderId: text;
+   status: CompensationStatus;
+   timestamp: int;
+ };
+type BookingStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Pending;
+ };
+type BookingConfirmation = 
+ record {
+   deliveryWindow: text;
+   hub: text;
+   orderId: text;
+   price: nat;
+   slots: nat;
+   status: BookingStatus;
+   tier: Tier;
+ };
+type Booking = 
+ record {
+   date: text;
+   deliveryWindow: text;
+   hub: text;
+   merchantName: text;
+   orderId: text;
+   price: nat;
+   quantity: nat;
+   status: BookingStatus;
+   tier: Tier;
+   timestamp: int;
+ };
+service : {
+  bookSlot: (hub: text, tier: Tier, quantity: nat, date: text, merchantName:
+   text) -> (BookingConfirmation);
+  getBookings: () -> (vec Booking) query;
+  getCompensationEvents: () -> (vec CompensationEvent) query;
+  getCrisisLog: () -> (vec CrisisDecision) query;
+  submitCrisisDecision: (action: CrisisAction, reroute: text, reason: 
+   text, managerName: text) -> (CrisisDecision);
+  triggerCompensation: (orderId: text, delayHours: nat, merchantName:
+   text) -> (CompensationEvent);
+}

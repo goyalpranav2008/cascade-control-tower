@@ -1,0 +1,67 @@
+// Version: 1.0.0
+type BookingStatus__531413847 = {#Cancelled; #Confirmed; #Pending};
+type Booking__468081259 =
+  {
+    date : Text;
+    deliveryWindow : Text;
+    hub : Text;
+    merchantName : Text;
+    orderId : Text;
+    price : Nat;
+    quantity : Nat;
+    status : BookingStatus__531413847;
+    tier : Tier__173510222;
+    timestamp : Int
+  };
+type CompensationEvent__979260251 =
+  {
+    amount : Nat;
+    compensationType : CompensationType__246826210;
+    delayHours : Nat;
+    id : Text;
+    merchantName : Text;
+    orderId : Text;
+    status : CompensationStatus__1041362592;
+    timestamp : Int
+  };
+type CompensationStatus__1041362592 = {#Failed; #Pending; #Processed};
+type CompensationType__246826210 = {#CreditBonus; #FreeUpgrade; #FullRefund};
+type CrisisAction__340705328 = {#confirm; #reject};
+type CrisisDecision__765034696 =
+  {
+    action : CrisisAction__340705328;
+    id : Text;
+    managerName : Text;
+    reason : Text;
+    reroute : Text;
+    timestamp : Int
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Tier__173510222 = {#PeakReserved; #Priority; #Standard; #Surge};
+actor {
+  stable bookings :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Booking__468081259]];
+      var elementIndex : Nat__490723111
+    };
+  stable compensationEvents :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CompensationEvent__979260251]];
+      var elementIndex : Nat__490723111
+    };
+  stable counters :
+    {
+      var bookingCounter : Nat;
+      var compensationCounter : Nat;
+      var crisisCounter : Nat
+    };
+  stable crisisLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CrisisDecision__765034696]];
+      var elementIndex : Nat__490723111
+    }
+};

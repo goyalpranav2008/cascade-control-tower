@@ -1,0 +1,21 @@
+{
+  "overview": "Cascade Control Tower is a real-time logistics hub monitoring and management dashboard that gives operations teams full visibility and control over delivery network performance. It proactively detects hub overloads before they cause chaos, intelligently reroutes trucks to prevent gridlock, and provides a complete crisis playbook with human-override controls.",
+  "features": [
+    "Real-time hub monitoring with Yellow/Orange/Red overload alerts",
+    "Smart routing with dynamic risk scores and loop prevention",
+    "Crisis playbook with minute-by-minute escalation and manager override",
+    "Capacity marketplace with tiered pricing and merchant slot booking",
+    "SLA compensation tracking with automated credits and insurance pool",
+    "Throughput monitor showing 25-line parallel scanning metrics up to 65k scans/sec"
+  ],
+  "category": "productivity",
+  "tags": [
+    "logistics",
+    "dashboard",
+    "real-time",
+    "monitoring",
+    "control-tower",
+    "enterprise"
+  ],
+  "last_updated": "2026-04-17T20:38:02.891Z"
+}
